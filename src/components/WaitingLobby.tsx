@@ -140,7 +140,7 @@ export function WaitingLobby({
     : "観戦する";
 
   return (
-    <div className="mx-auto flex w-full max-w-md flex-col gap-3 md:max-w-xl md:gap-5">
+    <div className="mx-auto flex h-full min-h-0 w-full max-w-md flex-col gap-3 md:max-w-xl md:gap-5">
       <div className="flex shrink-0 items-center justify-between gap-2 px-1">
         <button
           type="button"
@@ -170,7 +170,7 @@ export function WaitingLobby({
         ) : null}
       </header>
 
-      <section className="brush-box p-3 md:p-5">
+      <section className="brush-box min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 md:p-5">
         <h3 className="mb-2 border-b-2 border-black pb-2 text-sm tracking-widest text-black/70 md:mb-3 md:text-base">
           連衆
         </h3>

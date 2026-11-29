@@ -195,13 +195,18 @@ export function RevealPhase({
       setPresentWriting(true);
       return;
     }
+    // 白フェード中に poemIndex が進んでも、幕が開けるまで空短冊のまま
+    if (!revealReady) {
+      setPresentWriting(false);
+      return;
+    }
     setPresentWriting(false);
     const timer = window.setTimeout(() => {
       setPresentWriting(true);
       markShirazuRevealStepSeen(progressId, presentIndex);
     }, BEFORE_WRITE_MS);
     return () => window.clearTimeout(timer);
-  }, [presentIndex, progressId]);
+  }, [presentIndex, progressId, revealReady]);
 
   useEffect(() => {
     if (isShirazu) return;
@@ -467,7 +472,7 @@ export function RevealPhase({
     <div
       className={
         showGallery
-          ? "mx-auto flex h-full min-h-0 w-full max-w-5xl flex-1 flex-col items-center gap-3 md:gap-5"
+          ? "mx-auto flex h-full min-h-0 w-full max-w-5xl flex-1 flex-col items-center gap-3 overflow-y-auto overscroll-contain md:gap-5"
           : "mx-auto flex w-full max-w-md flex-col items-center gap-3 md:max-w-3xl md:gap-8"
       }
     >
@@ -489,10 +494,10 @@ export function RevealPhase({
 
       {isShirazu ? (
         <div
-          className={`flex min-h-0 w-full flex-1 flex-col items-center ${
+          className={`flex w-full flex-1 flex-col items-center ${
             showGallery
-              ? "overflow-y-auto overscroll-contain px-1 pb-2"
-              : "overflow-hidden"
+              ? "min-h-[18.5rem] overflow-y-auto overscroll-contain px-1 pb-2"
+              : "min-h-0 overflow-hidden"
           }`}
         >
           {waitingToStart && (

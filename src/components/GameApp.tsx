@@ -737,13 +737,12 @@ export function GameApp() {
           applySnapshot(snapshot);
           return;
         }
-        const shirazuReveal = isShirazuRevealTurn(snapshot.room.turn);
         await runWhiteFade(() => {
           setLocalDraft("");
-          setRevealReady(shirazuReveal);
+          setRevealReady(false);
           applySnapshot(snapshot);
         });
-        if (!shirazuReveal) await startRevealWriting();
+        await startRevealWriting();
       })();
       revealGateRef.current = task;
       try {
@@ -1554,7 +1553,7 @@ export function GameApp() {
         )}
 
         {phase === "lobby" && (
-          <ViewportFit>
+          <ViewportFit fill>
             <WaitingLobby
               mode={mode}
               theme={theme}
