@@ -170,15 +170,15 @@ export function WaitingLobby({
         ) : null}
       </header>
 
-      <section className="brush-box min-h-0 flex-1 overflow-y-auto overscroll-contain p-3 md:p-5">
-        <h3 className="mb-2 border-b-2 border-black pb-2 text-sm tracking-widest text-black/70 md:mb-3 md:text-base">
+      <section className="brush-box flex min-h-0 flex-1 flex-col p-3 md:p-5">
+        <h3 className="mb-2 shrink-0 border-b-2 border-black pb-2 text-sm tracking-widest text-black/70 md:mb-3 md:text-base">
           連衆
         </h3>
-        <ul className="space-y-2 md:space-y-3">
+        <ul className="min-h-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto overscroll-contain md:space-y-3">
           {players.map((p) => (
             <li
               key={p.id}
-              className="flex flex-wrap items-center gap-3 border-2 border-black px-3 py-2.5 md:px-4 md:py-3"
+              className="flex min-w-0 flex-wrap items-center gap-3 border-2 border-black px-3 py-2.5 md:px-4 md:py-3"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-black bg-black text-sm text-white md:h-11 md:w-11 md:text-base">
                 {nameInitial(p.name)}
@@ -212,7 +212,7 @@ export function WaitingLobby({
           {spectators.map((p) => (
             <li
               key={p.id}
-              className="flex flex-wrap items-center gap-3 border-2 border-black px-3 py-2.5 md:px-4 md:py-3"
+              className="flex min-w-0 flex-wrap items-center gap-3 border-2 border-black px-3 py-2.5 md:px-4 md:py-3"
             >
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 border-black bg-white text-sm text-black md:h-11 md:w-11 md:text-base">
                 {nameInitial(p.name)}
