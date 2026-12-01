@@ -138,6 +138,9 @@ export function WaitingLobby({
       ? "定員です"
       : "連衆に加わる"
     : "観戦する";
+  /** 一人のときは枠を内容に合わせ、スクロールしない */
+  const rosterCount = players.length + spectators.length;
+  const rosterScroll = rosterCount > 1;
 
   return (
     <div className="mx-auto flex h-full min-h-0 w-full max-w-md flex-col gap-3 md:max-w-xl md:gap-5">
@@ -170,11 +173,23 @@ export function WaitingLobby({
         ) : null}
       </header>
 
-      <section className="brush-box flex min-h-0 flex-1 flex-col p-3 md:p-5">
+      <section
+        className={
+          rosterScroll
+            ? "brush-box flex min-h-0 flex-1 flex-col p-3 md:p-5"
+            : "brush-box shrink-0 p-3 md:p-5"
+        }
+      >
         <h3 className="mb-2 shrink-0 border-b-2 border-black pb-2 text-sm tracking-widest text-black/70 md:mb-3 md:text-base">
           連衆
         </h3>
-        <ul className="min-h-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto overscroll-contain md:space-y-3">
+        <ul
+          className={
+            rosterScroll
+              ? "min-h-0 flex-1 space-y-2 overflow-x-hidden overflow-y-auto overscroll-contain md:space-y-3"
+              : "space-y-2 md:space-y-3"
+          }
+        >
           {players.map((p) => (
             <li
               key={p.id}
