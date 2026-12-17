@@ -4,7 +4,8 @@ import { uid } from "@/lib/utils";
 import type { Poem, ShirazuStyle, VerseMode } from "@/types/game";
 
 const KEY = "furyu_poem_history";
-const MAX_ENTRIES = 60;
+/** 新しい順。これを超えた分だけ、いちばん古い句から外す */
+const MAX_ENTRIES = 500;
 
 export type PoemHistoryLine = {
   text: string;
